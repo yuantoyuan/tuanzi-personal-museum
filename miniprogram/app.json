@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/projects/projects",
+    "pages/projectDetail/projectDetail",
+    "pages/crafts/crafts",
+    "pages/craftDetail/craftDetail",
+    "pages/events/events",
+    "pages/eventDetail/eventDetail",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#121212",
+    "navigationBarTitleText": "团子个人数字馆",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "miniprogram/sitemap.json"
+}

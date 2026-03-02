@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="profile-section">
+    <image class="avatar" src="https://picsum.photos/300/300" mode="aspectFill"></image>
+    <text class="name">团子</text>
+    <text class="intro">欢迎来到我的个人数字展馆</text>
+  </view>
+
+  <view class="cards-section">
+    <view class="card-item" bindtap="goToPage" data-path="/pages/projects/projects">
+      <view class="icon-wrapper tech">
+        <text class="icon">💻</text>
+      </view>
+      <text class="card-title">技术项目展区</text>
+      <text class="card-desc">开发、上线、AI工具</text>
+    </view>
+
+    <view class="card-item" bindtap="goToPage" data-path="/pages/crafts/crafts">
+      <view class="icon-wrapper craft">
+        <text class="icon">🎨</text>
+      </view>
+      <text class="card-title">手作展区</text>
+      <text class="card-desc">手办、黏土、灵感</text>
+    </view>
+
+    <view class="card-item" bindtap="goToPage" data-path="/pages/events/events">
+      <view class="icon-wrapper event">
+        <text class="icon">🎉</text>
+      </view>
+      <text class="card-title">活动展区</text>
+      <text class="card-desc">聚会、展览、精彩瞬间</text>
+    </view>
+
+    <view class="card-item" bindtap="goToPage" data-path="/pages/about/about">
+      <view class="icon-wrapper about">
+        <text class="icon">👩‍💻</text>
+      </view>
+      <text class="card-title">关于我</text>
+      <text class="card-desc">生活、健康、规划</text>
+    </view>
+  </view>
+</view>

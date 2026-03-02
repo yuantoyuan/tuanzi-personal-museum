@@ -1,0 +1,43 @@
+<scroll-view class="container" scroll-y>
+  <!-- 顶部图片 -->
+  <image class="main-img" src="{{item.cover_img}}" mode="aspectFill" lazy-load="true"></image>
+
+  <!-- 标题与状态 -->
+  <view class="title-row">
+    <text class="title">{{item.title}}</text>
+    <view class="status {{item.deploy_status === '已上线' ? 'online' : 'finished'}}">
+      {{item.deploy_status}}
+    </view>
+  </view>
+
+  <!-- 技术栈标签 -->
+  <view class="tags">
+    <block wx:for="{{item.tech_stack}}" wx:key="*this">
+      <text class="tag">{{item}}</text>
+    </block>
+  </view>
+
+  <!-- 分割线 -->
+  <view class="divider"></view>
+
+  <!-- 核心功能 -->
+  <view class="section">
+    <text class="section-title">核心功能</text>
+    <view class="feature-list">
+      <block wx:for="{{item.core_features}}" wx:key="*this">
+        <text class="feature-item">✓ {{item}}</text>
+      </block>
+    </view>
+  </view>
+
+  <!-- 项目介绍 -->
+  <view class="section">
+    <text class="section-title">项目介绍</text>
+    <text class="desc">{{item.description}}</text>
+  </view>
+
+  <!-- 源码按钮 -->
+  <view class="btn-wrapper">
+    <button class="source-btn" bindtap="goToSource">源码地址</button>
+  </view>
+</scroll-view>

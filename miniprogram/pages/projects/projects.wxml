@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="header">
+    <text class="title">团子的技术展区</text>
+  </view>
+
+  <scroll-view scroll-y class="list">
+    <block wx:for="{{projectList}}" wx:key="index">
+      <view class="project-card" bindtap="goToDetail" data-item="{{item}}">
+        <view class="cover-wrapper">
+          <image class="cover" src="{{item.cover_img}}" mode="aspectFill" lazy-load="true"></image>
+          <view class="status-tag {{item.deploy_status === '已上线' ? 'online' : 'finished'}}">
+            {{item.deploy_status}}
+          </view>
+        </view>
+        <text class="project-title">{{item.title}}</text>
+        <view class="info-bar">
+          <text class="type">{{item.tech_stack[0]}}</text>
+          <text class="date">{{item.date}}</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

@@ -1,0 +1,45 @@
+# 微信开发者工具缓存
+.project
+.wechat-devtools
+miniprogram_npm/
+node_modules/
+
+# 微信开发者工具自动生成
+project.private.config.json
+setting.json
+.ide
+.vs
+
+# 小程序构建产物
+.miniprogram/
+dist/
+node_modules/
+
+# 日志
+*.log
+npm-debug.log*
+logs/
+
+# 环境配置
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 微信小程序核心配置（包含 APP ID 和环境 ID）
+project.config.json
+project.private.config.json
+
+# 云开发配置（如果有单独的 env 文件）
+cloudfunctions/**/config.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 云开发临时文件
+cloudfunctions/**/node_modules/
+cloudfunctions/**/.env
+
+

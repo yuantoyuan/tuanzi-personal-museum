@@ -1,0 +1,31 @@
+<scroll-view class="container" scroll-y>
+  <!-- 顶部图片 -->
+  <image class="main-img" src="{{item.cover_img}}" mode="aspectFill" lazy-load="true"></image>
+
+  <!-- 标题与状态 -->
+  <view class="title-row">
+    <text class="title">{{item.title}}</text>
+    <view class="status finished">{{item.status}}</view>
+  </view>
+
+  <!-- 材质与耗时 -->
+  <view class="meta-bar">
+    <text class="meta-item">材质：{{item.material}}</text>
+    <text class="meta-item">耗时：{{item.duration}}</text>
+  </view>
+
+  <!-- 分割线 -->
+  <view class="divider"></view>
+
+  <!-- 灵感来源 -->
+  <view class="section">
+    <text class="section-title">灵感来源</text>
+    <text class="desc">{{item.inspiration}}</text>
+  </view>
+
+  <!-- 制作工艺 -->
+  <view class="section">
+    <text class="section-title">制作工艺</text>
+    <text class="desc">{{item.process}}</text>
+  </view>
+</scroll-view>

@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="header">
+    <text class="title">团子的手作展区</text>
+  </view>
+
+  <scroll-view scroll-y class="list">
+    <block wx:for="{{craftList}}" wx:key="index">
+      <view class="craft-card" bindtap="goToDetail" data-item="{{item}}">
+        <view class="cover-wrapper">
+          <image class="cover" src="{{item.cover_img}}" mode="aspectFill" lazy-load="true"></image>
+          <view class="status-tag finished">
+            {{item.status}}
+          </view>
+        </view>
+        <text class="craft-title">{{item.title}}</text>
+        <view class="info-bar">
+          <text class="type">{{item.material}}</text>
+          <text class="date">{{item.duration}}</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

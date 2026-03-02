@@ -1,0 +1,11 @@
+page {
+  background: #121212;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+image {
+  object-fit: cover;
+  will-change: contents;
+  transform: translateZ(0);
+}

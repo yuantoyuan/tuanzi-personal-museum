@@ -1,0 +1,55 @@
+.container {
+  background: #121212;
+  min-height: 100vh;
+  padding: 40rpx 30rpx;
+  color: #fff;
+}
+.profile-section {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #00c48c;
+  margin-bottom: 20rpx;
+}
+.name {
+  font-size: 42rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+.intro {
+  font-size: 26rpx;
+  color: #999;
+}
+.cards-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+.card-item {
+  background: #1e1e1e;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+}
+.icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+.tech { background: rgba(0,196,140,0.2); }
+.craft { background: rgba(255,125,0,0.2); }
+.event { background: rgba(255,59,48,0.2); }
+.about { background: rgba(0,122,255,0.2); }
+.icon { font-size: 36rpx; }
+.card-title { font-size: 32rpx; font-weight: 500; }
+.card-desc { font-size: 24rpx; color: #999; }

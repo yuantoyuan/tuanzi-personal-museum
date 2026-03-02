@@ -1,0 +1,35 @@
+<scroll-view class="container" scroll-y>
+  <image class="main-img" src="{{item.cover_img}}" mode="aspectFill" lazy-load="true"></image>
+
+  <view class="info-section">
+    <view class="title-row">
+      <text class="title">{{item.title}}</text>
+      <view class="status ended">
+        {{item.status}}
+      </view>
+    </view>
+    <view class="meta">
+      <text class="meta-item">📍 {{item.location}}</text>
+      <text class="meta-item">📅 {{item.date}}</text>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <view class="section">
+    <text class="heading">活动介绍</text>
+    <text class="content">{{item.description}}</text>
+  </view>
+
+  <view class="section">
+    <text class="heading">精彩瞬间</text>
+    <view class="highlights">
+      <block wx:for="{{item.highlights}}" wx:key="*this">
+        <view class="highlight-item">
+          <text class="check">✓</text>
+          <text class="highlight-text">{{item}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</scroll-view>

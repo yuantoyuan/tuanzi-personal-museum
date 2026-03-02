@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="header">
+    <text class="title">团子的活动展区</text>
+  </view>
+
+  <scroll-view scroll-y class="list">
+    <block wx:for="{{eventList}}" wx:key="index">
+      <view class="event-card" bindtap="goToDetail" data-item="{{item}}">
+        <view class="cover-wrapper">
+          <image class="cover" src="{{item.cover_img}}" mode="aspectFill" lazy-load="true"></image>
+          <view class="status-tag {{item.status === '已结束' ? 'ended' : 'upcoming'}}">
+            {{item.status}}
+          </view>
+        </view>
+        <text class="event-title">{{item.title}}</text>
+        <view class="info-bar">
+          <text class="location">{{item.location}}</text>
+          <text class="date">{{item.date}}</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

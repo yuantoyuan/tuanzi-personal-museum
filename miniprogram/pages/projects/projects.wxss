@@ -1,0 +1,74 @@
+.container {
+  height: 100vh;
+  background: #121212;
+  color: #fff;
+}
+
+.header {
+  padding: 30rpx 20rpx 20rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.list {
+  padding: 0 20rpx 20rpx;
+  height: calc(100vh - 120rpx);
+}
+
+.project-card {
+  background: #1e1e1e;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.cover-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220rpx;
+  overflow: hidden;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.status-tag {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.online {
+  background: #00c48c;
+  color: #fff;
+}
+
+.finished {
+  background: #999;
+  color: #fff;
+}
+
+.project-title {
+  display: block;
+  padding: 20rpx 20rpx 10rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.info-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20rpx 20rpx;
+  font-size: 24rpx;
+  color: #999;
+}

@@ -1,0 +1,132 @@
+.calendar-page {
+  background: #F5FAF7; /* 保留浅绿底色，和今日记录页面统一 */
+  min-height: 100vh;
+  padding: 50rpx;
+  color: #666;
+}
+
+/* 日历头部 - 沿用渐变绿，匹配今日记录的绿色系 */
+.calendar-header {
+  display: flex;
+  justify-content: center;  /* space-between */
+  padding: 20rpx 30rpx; /* 增大内边距更舒适 */
+  font-size: 32rpx;
+  background: linear-gradient(135deg, #4CAF50, #8BC34A);
+  color: #fff;
+  border-radius: 20rpx; /* 圆角设计，匹配今日记录的卡片风格 */
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.15); /* 轻阴影提升质感 */
+  margin-bottom: 30rpx; /* 增加底部间距 */
+}
+
+/* 年月切换栏 - 优化样式匹配整体风格 */
+.calendar-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* 垂直居中 */
+  padding: 0 40rpx 20rpx;
+  font-size: 40rpx;
+  color: #1a2b49; /* 深色文字更醒目 */
+  font-weight: 600;
+}
+
+/* 星期栏 - 改为白色背景卡片，匹配今日记录的卡片样式 */
+.week-row {
+  display: flex;
+  margin-bottom: 10rpx;
+  background: #ffffff; /* 白色底色 */
+  border-radius: 16rpx 16rpx 0 0; /* 上圆角 */
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05); /* 轻阴影 */
+  overflow: hidden;
+}
+.week-row view {
+  width: 14.28%;
+  text-align: center;
+  padding: 16rpx 0; /* 增加内边距 */
+  color: #666;
+  font-size: 24rpx; /* 调整字体大小更协调 */
+}
+
+/* 日期网格 - 白色背景卡片，匹配今日记录风格 */
+.day-grid {
+  display: flex;
+  flex-wrap: wrap;
+  background: #ffffff; /* 白色底色 */
+  border-radius: 0 0 16rpx 16rpx; /* 下圆角 */
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08); /* 轻阴影 */
+  padding: 10rpx 0;
+}
+
+/* 日期单元格 - 优化样式，匹配今日记录的卡片质感 */
+.day-item {
+  width: 14.28%;
+  height: 90rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 28rpx;
+  border-radius: 8rpx; /* 轻微圆角 */
+  margin: 5rpx 0; /* 增加间距 */
+  transition: all 0.2s ease; /* 过渡动画 */
+}
+/* 非当月日期 */
+.day-item.other {
+  color: #ccc;
+}
+/* 当月日期 */
+.day-item.current {
+  color: #333;
+}
+/* 今日日期 - 优化高亮样式，更精致 */
+.day-item.today {
+  background: linear-gradient(135deg, #4CAF50, #8BC34A); /* 渐变绿，匹配头部 */
+  color: #fff;
+  border-radius: 50%;
+  width: 90rpx;
+  height: 90rpx; /* 调整尺寸更协调 */
+  font-weight: 600;
+}
+/* 点击反馈（可选） */
+.day-item:active {
+  background-color: #f0f9ff; /* 浅蓝背景，匹配今日记录的按钮反馈 */
+}
+
+/* 记录标记点 - 优化样式 */
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #4CAF50;
+  border-radius: 50%;
+  margin-top: 6rpx;
+  opacity: 0;
+}
+.dot.show {
+  opacity: 1;
+}
+
+/* 导出按钮 - 优化样式，匹配今日记录的按钮风格 */
+.export-btn {
+  background: linear-gradient(135deg, #4CAF50, #8BC34A); /* 渐变绿 */
+  color: #fff;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 20rpx; /* 更大圆角 */
+  margin-top: 40rpx;
+  font-size: 28rpx; /* 调整字体大小 */
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.15); /* 轻阴影 */
+  transition: all 0.2s ease;
+}
+/* 按钮点击反馈 */
+.export-btn:active {
+  transform: scale(0.98);
+}
+
+/* 新增：空数据提示 */
+.empty-tip {
+  text-align: center;
+  padding: 50rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

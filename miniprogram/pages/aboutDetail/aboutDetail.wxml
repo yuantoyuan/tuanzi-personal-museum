@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="card">
+    <text class="card-title">关于我</text>
+    <text class="card-subtitle">一名热爱生活的开发者。</text>
+    <text class="card-desc">在这里，我记录了我的技术探索与生活手作。</text>
+  </view>
+</view>

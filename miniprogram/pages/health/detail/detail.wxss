@@ -1,0 +1,40 @@
+/* 双样式引用 */
+@import '../../../app.wxss';
+@import '../health.wxss';
+
+/* 页面特有样式 */
+.container {
+  min-height: 100vh;
+  background-color: var(--health-bg-color);
+}
+.header {
+  padding: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--health-green-gradient);
+  color: white;
+}
+.total-calorie {
+  padding: 20rpx;
+  text-align: center;
+  color: var(--health-main-green);
+  font-weight: bold;
+}
+.record-item {
+  margin-bottom: 15rpx;
+  background: white;
+  border-radius: var(--health-border-radius);
+  box-shadow: var(--health-shadow);
+  padding: 20rpx;
+}
+.btn-row {
+  position: fixed;
+  bottom: 20rpx;
+  left: 0;
+  right: 0;
+  background: var(--health-bg-color);
+  padding: 20rpx;
+  display: flex;
+  justify-content: space-between;
+}

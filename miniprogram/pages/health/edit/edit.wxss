@@ -1,0 +1,186 @@
+/* pages/health/edit/edit.wxss */
+.page {
+
+  background-color: #F5FAF7;
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部标题栏 */
+.header {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2E7D32;
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+}
+
+.header text:first-child {
+  margin-right: 10rpx;
+  font-size: 32rpx;
+}
+
+/* 表单卡片容器 */
+.form-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 40rpx;
+}
+
+/* 表单项通用样式 */
+.form-item {
+  margin-bottom: 35rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 表单标签 */
+.form-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 15rpx;
+  display: block;
+  font-weight: 500;
+}
+
+/* 餐型选择区域 */
+.meal-type-row {
+  display: flex;
+  gap: 15rpx;
+  flex-wrap: wrap;
+}
+
+.meal-type-item {
+  padding: 15rpx 25rpx;
+  background-color: #f0f9f0;
+  border-radius: 50rpx;
+  font-size: 26rpx;
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.meal-type-item.active {
+  background-color: #4CAF50;
+  color: #ffffff;
+}
+
+/* 照片上传区域 */
+.photo-area {
+  display: flex;
+  align-items: center;
+}
+
+.photo-preview {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.photo-preview image {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-upload {
+  width: 120rpx;
+  height: 120rpx;
+  background-color: #f0f9f0;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #4CAF50;
+}
+
+.photo-upload text:first-child {
+  font-size: 36rpx;
+  margin-bottom: 8rpx;
+}
+
+.photo-tips {
+  font-size: 20rpx;
+  color: #666666;
+}
+
+/* 时间选择区域 */
+.time-text {
+  font-size: 28rpx;
+  color: #4CAF50;
+  font-weight: 500;
+  padding: 10rpx 0;
+}
+
+/* 备注输入框 */
+.note-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx 15rpx;
+  border: 1px solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #333;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+.note-input::placeholder {
+  color: #cccccc;
+}
+
+/* 卡路里输入框 */
+.calorie-input {
+  width: 100%;
+  height: 70rpx;
+  padding: 0 15rpx;
+  border: 1px solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.calorie-auto {
+  font-size: 24rpx;
+  color: #FF5722;
+  margin-top: 10rpx;
+  display: block;
+}
+
+/* 底部按钮组 */
+.btn-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-cancel {
+  background-color: #f5f5f5;
+  color: #666666;
+}
+
+.btn-delete {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+.btn-save {
+  background-color: #4CAF50;
+  color: #ffffff;
+}

@@ -1,0 +1,108 @@
+<!--pages/health/edit/edit.wxml-->
+<view class="page">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="iconfont icon-edit"></text>
+    <text>{{isEdit ? '编辑饮食记录' : '新增饮食记录'}}</text>
+  </view>
+
+  <!-- 表单卡片容器 -->
+  <view class="form-card">
+    <!-- 餐型选择 -->
+    <view class="form-item">
+      <text class="form-label">选择餐型：</text>
+      <view class="meal-type-row">
+        <view 
+          class="meal-type-item {{mealType === 'breakfast' ? 'active' : ''}}"
+          bindtap="selectMealType"
+          data-type="breakfast"
+        >
+          早餐
+        </view>
+        <view 
+          class="meal-type-item {{mealType === 'lunch' ? 'active' : ''}}"
+          bindtap="selectMealType"
+          data-type="lunch"
+        >
+          午餐
+        </view>
+        <view 
+          class="meal-type-item {{mealType === 'afternoon' ? 'active' : ''}}"
+          bindtap="selectMealType"
+          data-type="afternoon"
+        >
+          下午茶
+        </view>
+        <view 
+          class="meal-type-item {{mealType === 'dinner' ? 'active' : ''}}"
+          bindtap="selectMealType"
+          data-type="dinner"
+        >
+          晚餐
+        </view>
+      </view>
+    </view>
+
+    <!-- 照片上传 -->
+    <view class="form-item">
+      <text class="form-label">照片：</text>
+      <view class="photo-area">
+        <!-- 照片预览 -->
+        <view class="photo-preview" wx:if="{{photoUrl}}">
+          <image src="{{photoUrl}}" mode="aspectFill"></image>
+        </view>
+        <!-- 上传按钮 -->
+        <view class="photo-upload" bindtap="chooseImage" wx:else>
+          <text class="iconfont icon-camera"></text>
+          <text class="photo-tips">拍照/从相册选择</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 记录时间 -->
+    <view class="form-item">
+      <text class="form-label">记录时间：</text>
+      <view class="time-text" bindtap="chooseTime">
+        {{recordTime}}
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注：</text>
+      <textarea 
+        class="note-input"
+        placeholder="请输入备注信息（选填）"
+        value="{{remark}}"
+        bindinput="inputRemark"
+      ></textarea>
+    </view>
+
+    <!-- 卡路里 -->
+    <view class="form-item">
+      <text class="form-label">卡路里（kcal）：</text>
+      <input 
+        class="calorie-input"
+        type="number"
+        placeholder="请输入卡路里数值"
+        value="{{calorie}}"
+        bindinput="inputCalorie"
+      />
+      <text class="calorie-auto" wx:if="{{calorie == 0}}">自动识别：0kcal</text>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="btn-group">
+    <view class="btn btn-cancel" bindtap="goBack">
+      取消
+    </view>
+    <!-- 编辑模式显示删除按钮 -->
+    <view class="btn btn-delete" bindtap="deleteRecord" wx:if="{{isEdit}}">
+      删除
+    </view>
+    <view class="btn btn-save" bindtap="saveRecord">
+      {{isEdit ? '保存修改' : '保存记录'}}
+    </view>
+  </view>
+</view>

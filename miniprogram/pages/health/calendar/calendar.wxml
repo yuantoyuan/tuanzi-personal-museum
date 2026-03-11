@@ -1,0 +1,37 @@
+<view class="calendar-page">
+  <!-- 顶部 -->
+  <view class="calendar-header">
+    <view>{{year}}年{{month}}月</view>
+  </view>
+
+  <!-- 月份切换 -->
+  <view class="calendar-bar">
+    <view bindtap="prevMonth">‹</view>
+    <view bindtap="nextMonth">›</view>
+  </view>
+
+  <!-- 星期 -->
+  <view class="week-row">
+    <view wx:for="{{weekList}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <!-- 日历网格（补充空数据提示） -->
+  <view wx:if="{{calendarData.length > 0}}" class="day-grid">
+    <view
+      class="day-item {{item.isCurrent ? 'current' : 'other'}} {{item.isToday ? 'today' : ''}}"
+      wx:for="{{calendarData}}"
+      wx:key="date"
+      bindtap="tapDay"
+      data-date="{{item.date}}"
+    >
+      <text>{{item.day}}</text>
+      <view class="dot {{item.hasRecord ? 'show' : ''}}"></view>
+    </view>
+  </view>
+  <view wx:else class="empty-tip">
+    <text>暂无日历数据，请稍后重试</text>
+  </view>
+
+  <!-- 导出 Excel -->
+  <view class="export-btn" bindtap="exportExcel">导出本月记录（Excel）</view>
+</view>

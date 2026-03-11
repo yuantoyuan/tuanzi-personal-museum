@@ -1,0 +1,44 @@
+<!-- 当日详情页：展示单日所有记录 + 新增/导出 -->
+<view class="container" style="background-color: #F5FAF7;">
+  <view class="header" style="background: linear-gradient(135deg, #66CC99 0%, #52B888 100%);">
+    <text class="title" style="color: white;">📅 {{date}} {{week}}</text>
+  </view>
+
+  <!-- 当日总卡路里 -->
+  <view class="total-calorie" style="padding: 20rpx; text-align: center;">
+    <text style="font-size: 18px; color: #66CC99; font-weight: bold;">当日总卡路里：{{totalCalorie}}kcal</text>
+  </view>
+
+  <!-- 当日记录列表 -->
+  <view class="record-list" style="padding: 20rpx;">
+    <view wx:if="{{recordList.length === 0}}" style="text-align: center; color: #999; padding: 50rpx 0;">
+      <text>暂无记录，点击下方按钮添加吧～</text>
+    </view>
+
+    <!-- 循环渲染记录 -->
+    <!-- 修复：wx:key 用 _id，data-id 用 item._id（数据库默认是_id，不是id） -->
+    <view wx:for="{{recordList}}" wx:key="_id" class="record-item" style="border-radius: 20rpx; box-shadow: 0 4rpx 12rpx rgba(102, 204, 153, 0.1); background: white; padding: 20rpx; margin-bottom: 30rpx;">
+      <view class="record-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <text style="font-size: 16px; font-weight: bold; color: #66CC99;">{{item.mealTypeName}} {{item.time}}</text>
+        <text style="color: #FFCC66;">🔥 {{item.calorie}}kcal</text>
+      </view>
+
+      <!-- 照片 -->
+      <image wx:if="{{item.photoUrl}}" src="{{item.photoUrl}}" mode="aspectFill" style="width: 100%; height: 350rpx; border-radius: 10rpx; margin: 10rpx 0;"></image>
+
+      <!-- 备注 -->
+      <view class="record-remark" style="margin-top: 10rpx;">
+        <text style="color: #666;">📝 {{item.remark || '无备注'}}</text>
+      </view>
+
+      <!-- 修复：data-id="{{item._id}}" 而不是 item.id -->
+      <button bindtap="goToEdit" data-id="{{item._id}}" style="margin-top: 10rpx; background: #66CC99; color: white; border-radius: 10rpx; width: fit-content; height: fit-content;">编辑</button>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-row" style="padding: 20rpx; display: flex; justify-content: space-between;">
+    <button bindtap="goToAddRecord" style="background: linear-gradient(135deg, #FFCC66 0%, #FFB84D 100%); color: white; border-radius: 20rpx; flex: 1; margin-right: 10rpx;">+ 新增记录</button>
+    <button bindtap="exportDayRecord" style="background: linear-gradient(135deg, #66CC99 0%, #52B888 100%); color: white; border-radius: 20rpx; flex: 1; margin-left: 10rpx;">📤 导出当日记录</button>
+  </view>
+</view>

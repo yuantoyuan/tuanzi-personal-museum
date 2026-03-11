@@ -1,0 +1,11 @@
+{
+  "name": "getOpenid",
+  "version": "1.0.0",
+  "description": "获取用户OpenID",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.10.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

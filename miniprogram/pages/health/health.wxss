@@ -1,0 +1,100 @@
+/* pages/health/health.wxss - 健康模块专属样式（仅放健康相关样式） */
+:root {
+  /* 健康模块主题色（与app.wxss保持一致，避免冲突） */
+  --health-main-green: #66CC99;
+  --health-green-gradient: linear-gradient(135deg, #66CC99 0%, #52B888 100%);
+  --health-accent-yellow: #FFCC66;
+  --health-bg-color: #F5FAF7;
+  --health-shadow: 0 4rpx 12rpx rgba(102, 204, 153, 0.1);
+  --health-border-radius: 20rpx;
+}
+
+/* 健康模块通用卡片（仅健康页面使用） */
+.health-card {
+  background: white;
+  border-radius: var(--health-border-radius);
+  box-shadow: var(--health-shadow);
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 健康模块通用按钮 */
+.health-btn-primary {
+  background: var(--health-green-gradient);
+  color: white;
+  border-radius: var(--health-border-radius);
+  padding: 20rpx;
+}
+.health-btn-accent {
+  background: var(--health-accent-yellow);
+  color: white;
+  border-radius: var(--health-border-radius);
+  padding: 20rpx;
+}
+
+/* 7天时间线专属样式 */
+.health-time-line {
+  padding: 20rpx;
+}
+.health-day-item {
+  margin-bottom: 20rpx;
+  background: white;
+  border-radius: var(--health-border-radius);
+  box-shadow: var(--health-shadow);
+  padding: 20rpx;
+}
+.health-meal-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+}
+.health-meal-item {
+  width: 22%;
+  text-align: center;
+}
+
+/* 日历模块专属样式 */
+.health-calendar-grid {
+  background: white;
+  border-radius: var(--health-border-radius);
+  box-shadow: var(--health-shadow);
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx;
+}
+.health-date-bg {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+}
+.health-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 5rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 编辑页专属样式 */
+.health-form-item {
+  background: white;
+  border-radius: var(--health-border-radius);
+  box-shadow: var(--health-shadow);
+  padding: 20rpx;
+  margin: 20rpx;
+}
+.health-upload-area {
+  width: 100%;
+  height: 200rpx;
+  border: 1px dashed #ccc;
+  border-radius: 10rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  margin-top: 10rpx;
+}

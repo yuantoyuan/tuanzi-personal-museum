@@ -1,7 +1,28 @@
-<view class="container">
-  <view class="card">
-    <text class="card-title">关于我</text>
-    <text class="card-subtitle">一名热爱生活的开发者。</text>
-    <text class="card-desc">在这里，我记录了我的技术探索与生活手作。</text>
+<!-- 健康/运动列表页：跳转至饮食首页 -->
+<view class="container" style="background-color: #F5FAF7;">
+  <view class="header" style="background: linear-gradient(135deg, #66CC99 0%, #52B888 100%);">
+    <text class="title" style="color: white;">📝 健康运动管理</text>
+    <button bindtap="goBack" style="color: white;">← 返回</button>
+  </view>
+
+  <!-- 功能入口卡片：大圆角 + 柔和阴影 -->
+  <view class="card-list">
+    <!-- 健康管理入口 -->
+    <view class="card" style="border-radius: 20rpx; box-shadow: 0 4rpx 12rpx rgba(102, 204, 153, 0.1);" bindtap="goToDiet">
+      <text style="font-size: 20px; color: #66CC99; font-weight: bold;">🥗 健康管理</text>
+      <text style="color: #999;">饮食记录、卡路里统计</text>
+    </view>
+
+    <!-- 运动管理入口（预留） -->
+    <view class="card" style="border-radius: 20rpx; box-shadow: 0 4rpx 12rpx rgba(102, 204, 153, 0.1);" bindtap="showTips">
+      <text style="font-size: 20px; color: #66CC99; font-weight: bold;">🏃 运动管理</text>
+      <text style="color: #999;">（即将上线，敬请期待）</text>
+    </view>
+
+    <!-- 关于作者（原有） -->
+    <view class="card" style="border-radius: 20rpx; box-shadow: 0 4rpx 12rpx rgba(102, 204, 153, 0.1);" bindtap="goToAboutAuthor">
+      <text style="font-size: 20px; color: #66CC99; font-weight: bold;">👤 关于作者</text>
+      <text style="color: #999;">团子个人作品集介绍</text>
+    </view>
   </view>
 </view>

@@ -1,0 +1,118 @@
+<!-- pages/health/diet/diet.wxml -->
+<view class="diet-container">
+  <!-- 顶部导航栏 -->
+  <view class="header" style="background: linear-gradient(135deg, #66CC99 0%, #52B888 100%);">
+    <text class="title" style="color: white;">📝 饮食记录</text>
+  </view>
+
+  <!-- 今日记录模块 -->
+  <view class="today-section">
+    <!-- 标题栏：今日记录 + 日历入口 -->
+    <view class="today-header">
+      <view class="section-title">今日记录</view>
+      <!-- 日历入口按钮（移到右上角） -->
+      <view class="calendar-btn" bindtap="goToCalendar">
+        <icon type="calendar" size="16" color="#4CAF50"></icon>
+        <text class="calendar-text">日历视图</text>
+      </view>
+    </view>
+
+    <view class="today-meals">
+      <!-- 早餐 -->
+      <view class="today-card" bindtap="goToTodayDetail" data-date="{{todayDate}}" data-type="breakfast">
+        <view class="card-title">早餐</view>
+        <view class="card-content">
+          <view class="meal-img">
+            <image wx:if="{{todayData.breakfast}}" src="{{todayData.breakfast.photo}}" mode="aspectFill"></image>
+            <view wx:else class="meal-empty">未记录</view>
+          </view>
+          <view class="meal-kcal">
+            {{todayData.breakfast ? todayData.breakfast.calorie + 'kcal' : '--'}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 午餐 -->
+      <view class="today-card" bindtap="goToTodayDetail" data-date="{{todayDate}}" data-type="lunch">
+        <view class="card-title">午餐</view>
+        <view class="card-content">
+          <view class="meal-img">
+            <image wx:if="{{todayData.lunch}}" src="{{todayData.lunch.photo}}" mode="aspectFill"></image>
+            <view wx:else class="meal-empty">未记录</view>
+          </view>
+          <view class="meal-kcal">
+            {{todayData.lunch ? todayData.lunch.calorie + 'kcal' : '--'}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 晚餐 -->
+      <view class="today-card" bindtap="goToTodayDetail" data-date="{{todayDate}}" data-type="dinner">
+        <view class="card-title">晚餐</view>
+        <view class="card-content">
+          <view class="meal-img">
+            <image wx:if="{{todayData.dinner}}" src="{{todayData.dinner.photo}}" mode="aspectFill"></image>
+            <view wx:else class="meal-empty">未记录</view>
+          </view>
+          <view class="meal-kcal">
+            {{todayData.dinner ? todayData.dinner.calorie + 'kcal' : '--'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 七天三餐时间线（倒序） -->
+  <view class="timeline-section">
+    <view class="section-title">最近七天</view>
+    <view class="timeline-wrapper">
+      <view class="timeline-item" wx:for="{{sevenDaysData}}" wx:key="date" bind:tap="goToDetail" data-date="{{item.date}}">
+        <!-- 左侧日期 + 时间点 -->
+        <view class="timeline-left">
+          <view class="timeline-date">{{item.dateLabel}}</view>
+          <view class="timeline-dot"></view>
+          <view class="timeline-line"></view>
+        </view>
+
+        <!-- 右侧三餐记录 -->
+        <view class="timeline-right">
+          <!-- 早餐 -->
+          <view class="meal-card" bindtap="goToDetail" data-date="{{item.date}}" data-type="breakfast">
+            <view class="meal-img">
+              <image wx:if="{{item.breakfast}}" src="{{item.breakfast.photo}}" mode="aspectFill"></image>
+              <view wx:else class="meal-empty">未记录</view>
+            </view>
+            <view class="meal-kcal">
+              {{item.breakfast ? item.breakfast.calorie + 'kcal' : '--'}}
+            </view>
+          </view>
+
+          <!-- 午餐 -->
+          <view class="meal-card" bindtap="goToDetail" data-date="{{item.date}}" data-type="lunch">
+            <view class="meal-img">
+              <image wx:if="{{item.lunch}}" src="{{item.lunch.photo}}" mode="aspectFill"></image>
+              <view wx:else class="meal-empty">未记录</view>
+            </view>
+            <view class="meal-kcal">
+              {{item.lunch ? item.lunch.calorie + 'kcal' : '--'}}
+            </view>
+          </view>
+
+          <!-- 晚餐 -->
+          <view class="meal-card" bindtap="goToDetail" data-date="{{item.date}}" data-type="dinner">
+            <view class="meal-img">
+              <image wx:if="{{item.dinner}}" src="{{item.dinner.photo}}" mode="aspectFill"></image>
+              <view wx:else class="meal-empty">未记录</view>
+            </view>
+            <view class="meal-kcal">
+              {{item.dinner ? item.dinner.calorie + 'kcal' : '--'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增记录按钮 -->
+  <view class="fab" bindtap="goToEdit">+</view>
+</view>
